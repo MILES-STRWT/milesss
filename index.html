@@ -719,7 +719,7 @@
             if (!activeProduct) return;
             const p = activeProduct;
             const priceFormatted = formatPrice(p.price[currentRegion]);
-            const targetNumber = whatsappNumbers[currentRegion]; // Selecciona el número según Perú o USA
+            const targetNumber = whatsappNumbers[currentRegion];
 
             let message = currentRegion === 'PE' 
                 ? `¡Hola MILESS! 🛒 Deseo comprar este producto:\n\n• *Prenda:* ${p.sub.PE} (${p.sku})\n• *Talla:* ${p.size.PE}\n• *Cantidad:* ${modalQty}\n• *Precio:* ${priceFormatted}\n\nQuedo atento para coordinar el pago y envío.`
@@ -786,7 +786,7 @@
 
         function checkoutCartWhatsApp() {
             if (cart.length === 0) return;
-            const targetNumber = whatsappNumbers[currentRegion]; // Número dinámico según Perú o USA
+            const targetNumber = whatsappNumbers[currentRegion];
 
             let itemsList = cart.map(item => `• ${item.qty}x ${item.sub[currentRegion]} (${item.sku}) - ${formatPrice(item.price[currentRegion] * item.qty)}`).join('\n');
             const totalPrice = cart.reduce((sum, item) => sum + (item.price[currentRegion] * item.qty), 0);
